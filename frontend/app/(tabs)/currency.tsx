@@ -12,18 +12,18 @@ export default function CurrencyScreen() {
   const [toAmount, setToAmount] = useState('0');
   const [rate, setRate] = useState('');
 
-  useEffect(() => {
-    updateConverter();
-  }, [fromAmount, fromCurrency, toCurrency, exchangeRates]);
-
-  const updateConverter = () => {
+  const updateConverter = React.useCallback(() => {
     const amount = parseFloat(fromAmount) || 0;
     const fromRate = exchangeRates.find(r => r.code === fromCurrency)?.rate || 1;
     const toRate = exchangeRates.find(r => r.code === toCurrency)?.rate || 1;
     const result = (amount * fromRate) / toRate;
     setToAmount(result.toFixed(2));
     setRate(`1 ${fromCurrency} = ${(fromRate / toRate).toFixed(4)} ${toCurrency}`);
-  };
+  }, [fromAmount, fromCurrency, toCurrency, exchangeRates]);
+
+  useEffect(() => {
+    updateConverter();
+  }, [updateConverter]);
 
   const mainCurrencies = exchangeRates.filter(c => ['USD', 'RUB', 'CNY'].includes(c.code));
 
