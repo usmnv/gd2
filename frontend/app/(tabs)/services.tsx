@@ -2,14 +2,14 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { SERVICES } from '../../constants/services';
+import { SERVICES, Service } from '../../constants/services';
 
 export default function ServicesScreen() {
   const router = useRouter();
   const featuredService = SERVICES[0]; // Фулфилмент
   const otherServices = SERVICES.slice(1);
 
-  const handleServicePress = (service: typeof SERVICES[0]) => {
+  const handleServicePress = (service: Service) => {
     router.push({
       pathname: '/service-detail',
       params: { 
