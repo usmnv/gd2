@@ -6,8 +6,16 @@ import { Ionicons } from '@expo/vector-icons';
 import { SERVICES } from '../constants/services';
 import { useStore } from '../store/useStore';
 
+interface RouteParams {
+  title: string;
+  icon: string;
+  desc: string;
+  fullDesc: string;
+  hasPaymentOptions: string;
+}
+
 export default function ServiceDetailScreen() {
-  const params = useLocalSearchParams();
+  const params = useLocalSearchParams<RouteParams>();
   const router = useRouter();
   const { userData, setUserData } = useStore();
   
